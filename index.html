@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>真柏 · 把岁月盘成一树青苍</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --cream:#FBF7EF;
+    --cream-2:#F3EDE0;
+    --ink:#263129;
+    --ink-soft:#606B5D;
+    --moss:#2F4A36;
+    --moss-light:#6E866C;
+    --copper:#B07A3F;
+    --copper-deep:#855625;
+    --copper-light:#D8B27A;
+    --line:rgba(38,49,41,.13);
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.9;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(85% 50% at 82% -4%, rgba(111,134,108,.22), transparent 68%),
+      radial-gradient(65% 42% at 0% 46%, rgba(176,122,63,.12), transparent 72%),
+      radial-gradient(80% 46% at 90% 98%, rgba(47,74,54,.12), transparent 72%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.24;
+    background:repeating-linear-gradient(112deg,transparent 0 8px,rgba(38,49,41,.035) 9px,transparent 10px 24px);
+    mix-blend-mode:multiply;
+  }
+  #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+  #progress{position:fixed;left:0;top:0;width:100%;height:2px;background:rgba(38,49,41,.07);z-index:8}
+  #progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--moss),var(--copper))}
+  main{position:relative;z-index:2;max-width:660px;margin:0 auto;padding:0 26px}
+
+  .kicker{font-family:var(--sans);font-size:10px;letter-spacing:.32em;color:var(--copper-deep);text-transform:uppercase}
+  h2{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.55;letter-spacing:.05em;margin:10px 0 0}
+  h2 em{font-style:normal;color:var(--copper)}
+  p{margin:0}
+  .lead{font-family:var(--serif);font-size:15px;color:var(--ink-soft);line-height:2.1;margin-top:18px}
+  .sec{padding:86px 0;position:relative}
+  .hair{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .swap{animation:swapIn .5s ease}
+  @keyframes swapIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  /* ===== HERO：与金桂同款的纯排版开场 ===== */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px 0 90px;position:relative}
+  .hero .kicker{opacity:0;animation:fadeUp 1s .2s forwards}
+  .hero h1{
+    font-family:var(--serif);font-weight:700;font-size:clamp(72px,22vw,108px);
+    line-height:1;letter-spacing:.1em;margin:20px 0 0;
+    opacity:0;animation:fadeUp 1.2s .35s forwards;
+    background:linear-gradient(180deg,#203225 0%,#5B6D52 55%,#B07A3F 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{
+    font-family:var(--serif);font-size:16px;letter-spacing:.14em;color:var(--ink-soft);
+    margin-top:18px;opacity:0;animation:fadeUp 1.2s .6s forwards;
+  }
+  .hero .sub span{color:var(--copper-deep)}
+  .hero .hint{
+    margin-top:auto;display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.22em;color:var(--copper-deep);
+    opacity:0;animation:fadeIn 1.4s 1.35s forwards;
+  }
+  .hint-bar{width:1px;height:38px;background:linear-gradient(180deg,var(--copper),transparent);animation:breathe 2.6s ease-in-out infinite}
+  .scroll-cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:1px;height:52px;background:linear-gradient(180deg,transparent,var(--copper));opacity:.58;animation:breathe 2.3s ease-in-out infinite}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes breathe{0%,100%{opacity:.35;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ===== 档案 ===== */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:30px}
+  .stat{
+    border:1px solid var(--line);border-radius:2px;padding:19px 17px 16px;
+    background:rgba(255,255,255,.4);backdrop-filter:blur(2px);
+    transition:border-color .4s,transform .4s;
+  }
+  .stat:active{transform:scale(.985);border-color:rgba(176,122,63,.55)}
+  .stat .num{font-family:var(--serif);font-size:29px;font-weight:600;color:var(--copper-deep);line-height:1.2;display:block}
+  .stat .num small{font-size:12px;font-weight:400;color:var(--ink-soft);margin-left:3px;letter-spacing:.04em}
+  .stat .cap{display:block;font-size:11px;letter-spacing:.1em;color:var(--ink-soft);margin-top:8px;line-height:1.65}
+  .stat-note{font-size:10px;line-height:1.75;color:rgba(96,107,93,.78);letter-spacing:.04em;margin-top:9px}
+  .meta-list{margin-top:24px;border-top:1px solid var(--line)}
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .meta-row .k{color:var(--ink-soft);letter-spacing:.14em;font-size:11px;flex:0 0 auto}
+  .meta-row .v{font-family:var(--serif);text-align:right;letter-spacing:.02em;line-height:1.7}
+  .meta-row .v i{font-style:italic}
+
+  /* ===== 形态热点 ===== */
+  .figure{position:relative;margin-top:26px;overflow:hidden;border-radius:2px;background:var(--cream-2);box-shadow:0 16px 34px rgba(38,49,41,.11)}
+  .figure img{display:block;width:100%;height:auto;filter:contrast(1.02) saturate(1.02)}
+  .figure::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(38,49,41,.16);pointer-events:none}
+  .dot{
+    position:absolute;width:38px;height:38px;border-radius:50%;transform:translate(-50%,-50%);
+    background:rgba(251,247,239,.97);border:2px solid var(--copper-deep);
+    color:var(--copper-deep);font-family:var(--serif);font-weight:700;font-size:14px;line-height:1;
+    display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;
+    box-shadow:0 4px 16px rgba(20,30,22,.4), 0 0 0 4px rgba(251,247,239,.32);
+    transition:transform .35s,background .35s,color .35s,border-color .35s;z-index:3;
+  }
+  .dot span{position:relative;z-index:1;transform:translateY(-.5px)}
+  .dot::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(176,122,63,.35);animation:pulse 2.6s infinite}
+  .dot.active{background:var(--moss);color:#FBF7EF;border-color:#FBF7EF;transform:translate(-50%,-50%) scale(1.12)}
+  @keyframes pulse{0%{transform:scale(.7);opacity:.9}70%{transform:scale(1.52);opacity:0}100%{opacity:0}}
+  .note{margin-top:16px;min-height:84px;border-left:1px solid var(--copper);padding:2px 0 2px 16px}
+  .note .nt{font-family:var(--serif);font-size:16px;letter-spacing:.07em;color:var(--ink)}
+  .note .nd{font-size:12.5px;color:var(--ink-soft);line-height:1.98;margin-top:6px}
+
+  /* ===== 四种看法 tabs ===== */
+  .tabs{display:flex;margin-top:26px;border-bottom:1px solid var(--line)}
+  .tab{
+    flex:1;background:none;border:0;padding:12px 0 14px;cursor:pointer;
+    font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--ink-soft);
+    position:relative;transition:color .3s;
+  }
+  .tab span{display:block;font-size:9px;letter-spacing:.16em;margin-top:3px;opacity:.55;font-family:var(--sans)}
+  .tab::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:1px;background:var(--copper);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .tab.on{color:var(--copper-deep)}
+  .tab.on::after{transform:scaleX(1)}
+  .panel{margin-top:24px}
+  .swatch{
+    height:92px;border-radius:2px;position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:12px 14px;transition:background 1s ease;
+  }
+  .swatch .sw-t{font-family:var(--serif);font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.84);position:relative;z-index:1;text-shadow:0 1px 6px rgba(20,30,22,.25)}
+  .swatch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.25),transparent 62%,rgba(20,30,22,.12))}
+  .rows{margin-top:19px;display:grid;gap:13px}
+  .row .rl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:11px;letter-spacing:.12em;color:var(--ink-soft)}
+  .row .rl b{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:.02em;font-size:12px}
+  .bar{height:3px;background:rgba(38,49,41,.1);margin-top:8px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--copper-light),var(--copper-deep));width:0;transition:width .95s cubic-bezier(.2,.7,.2,1)}
+  .panel .txt{font-size:12.5px;color:var(--ink-soft);line-height:2;margin-top:17px}
+  .impress-note{font-size:10px;color:rgba(96,107,93,.68);letter-spacing:.05em;margin-top:10px}
+
+  /* ===== 四个词 chips ===== */
+  .chips{display:flex;gap:10px;overflow-x:auto;margin-top:23px;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);padding:9px 18px 8px;border-radius:40px;
+    font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--ink);
+    background:rgba(255,255,255,.42);white-space:nowrap;transition:border-color .3s,background .3s,color .3s;
+  }
+  .chip small{display:block;font-family:var(--sans);font-size:8px;letter-spacing:.14em;opacity:.52;margin-top:2px}
+  .chip.on{border-color:var(--copper);background:rgba(176,122,63,.1);color:var(--copper-deep)}
+  .chip-tip{
+    font-size:12px;color:var(--ink-soft);letter-spacing:.02em;line-height:1.95;margin-top:13px;
+    min-height:66px;padding-left:12px;border-left:1px solid rgba(176,122,63,.7);
+  }
+  .chip-tip b{font-family:var(--serif);font-weight:600;color:var(--copper-deep)}
+
+  /* ===== 对比滑块 ===== */
+  .compare{
+    position:relative;margin-top:25px;aspect-ratio:4/5;overflow:hidden;border-radius:2px;
+    background:var(--cream-2);box-shadow:0 18px 38px rgba(38,49,41,.13);
+    touch-action:pan-y;user-select:none;cursor:ew-resize;
+  }
+  .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:contrast(1.02) saturate(1.02)}
+  .compare .base{object-position:50% 44%}
+  .compare .top{position:absolute;inset:0;clip-path:inset(0 0 0 50%);will-change:clip-path}
+  .compare .top img{object-position:50% 46%}
+  .compare::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(38,49,41,.15);pointer-events:none;z-index:2}
+  .cd-label{
+    position:absolute;top:14px;font-size:10px;letter-spacing:.18em;line-height:1.7;z-index:3;
+    background:rgba(251,247,239,.82);color:var(--ink);padding:6px 10px;border-radius:1px;backdrop-filter:blur(4px);
+  }
+  .cd-label b{display:block;font-family:var(--serif);font-size:12px;letter-spacing:.12em}
+  .cd-label small{font-size:8px;letter-spacing:.14em;opacity:.58}
+  .cd-label.left{left:14px}
+  .cd-label.right{right:14px;text-align:right}
+  .divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(255,255,255,.94);box-shadow:0 0 10px rgba(20,30,22,.28);z-index:4;pointer-events:none}
+  .knob{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:44px;height:44px;border-radius:50%;background:rgba(251,247,239,.95);
+    color:var(--copper-deep);display:flex;align-items:center;justify-content:center;
+    font-family:var(--sans);font-size:15px;letter-spacing:0;box-shadow:0 6px 18px rgba(20,30,22,.25);
+    border:1px solid rgba(176,122,63,.35);
+  }
+  .compare-cap{text-align:center;font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em;line-height:1.8;margin-top:13px;min-height:21px}
+  .compare-hint{text-align:center;font-size:10px;letter-spacing:.18em;color:var(--copper-deep);margin-top:5px;opacity:.72}
+
+  /* ===== 盆中 collage ===== */
+  .collage{display:grid;grid-template-columns:1.22fr 1fr;gap:10px;margin-top:25px;align-items:end}
+  .collage figure{margin:0;overflow:hidden;border-radius:2px;background:var(--cream-2)}
+  .collage img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.05);transition:transform 1.4s cubic-bezier(.2,.7,.2,1);filter:contrast(1.02) saturate(1.02)}
+  .collage.in img{transform:scale(1)}
+  .collage figure:first-child img{aspect-ratio:3/4;object-position:50% 45%}
+  .collage figure:last-child img{aspect-ratio:3/4.35;object-position:50% 45%}
+  .quote{font-family:var(--serif);font-size:17px;line-height:2.05;letter-spacing:.045em;margin-top:25px;color:var(--ink)}
+  .quote span{color:var(--copper-deep)}
+  .places{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:18px;font-size:11.5px;color:var(--ink-soft);letter-spacing:.08em}
+  .places i{font-style:normal;color:var(--copper);margin-right:5px}
+
+  /* ===== 养护手风琴 ===== */
+  .use{margin-top:22px;border-top:1px solid var(--line)}
+  .use-item{border-bottom:1px solid var(--line)}
+  .use-head{
+    width:100%;background:none;border:0;padding:18px 0;display:flex;align-items:center;gap:14px;
+    cursor:pointer;text-align:left;color:var(--ink);
+  }
+  .use-head .idx{font-family:var(--serif);font-size:11px;color:var(--copper);letter-spacing:.1em;flex:0 0 auto}
+  .use-head .nm{font-family:var(--serif);font-size:16px;letter-spacing:.09em;flex:1}
+  .use-head .nm span{display:block;font-size:9px;letter-spacing:.18em;color:var(--ink-soft);font-family:var(--sans);margin-top:2px}
+  .use-head .pm{width:12px;height:12px;position:relative;flex:0 0 auto}
+  .use-head .pm::before,.use-head .pm::after{content:"";position:absolute;background:var(--copper-deep);transition:transform .4s,opacity .4s}
+  .use-head .pm::before{left:0;right:0;top:5.5px;height:1px}
+  .use-head .pm::after{top:0;bottom:0;left:5.5px;width:1px}
+  .use-item.open .pm::after{transform:scaleY(0)}
+  .use-body{max-height:0;overflow:hidden;transition:max-height .55s cubic-bezier(.2,.7,.2,1)}
+  .use-body .inner{padding:0 0 20px 34px;font-size:12.5px;color:var(--ink-soft);line-height:2}
+
+  /* ===== 文化收束 ===== */
+  .culture{text-align:center;padding:96px 0}
+  .culture .big{
+    font-family:var(--serif);font-size:clamp(34px,11vw,46px);letter-spacing:.18em;
+    color:var(--ink);line-height:1.6;margin:22px 0 0;
+  }
+  .culture .big span{color:var(--copper)}
+  .culture .desc{font-size:12.5px;color:var(--ink-soft);line-height:2.1;max-width:440px;margin:20px auto 0;letter-spacing:.035em}
+
+  /* ===== 页脚 ===== */
+  footer{padding:0 0 54px;text-align:center}
+  footer .dot-sep{width:4px;height:4px;border-radius:50%;background:var(--copper);opacity:.6;margin:26px auto}
+  footer .fl{font-size:10px;color:rgba(38,49,41,.48);letter-spacing:.07em;line-height:2.15}
+  footer a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(38,49,41,.15)}
+
+  /* ===== toast ===== */
+  .toast{
+    position:fixed;left:50%;bottom:56px;transform:translate(-50%,20px);
+    background:rgba(38,49,41,.92);color:#F7F1E2;font-family:var(--serif);
+    font-size:12.5px;letter-spacing:.12em;padding:11px 20px;border-radius:40px;
+    opacity:0;pointer-events:none;transition:opacity .5s,transform .5s;z-index:9;white-space:nowrap;max-width:86vw;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:700px){
+    h2{font-size:27px}
+    .sec{padding:104px 0}
+    .culture{padding:110px 0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div id="progress"><i></i></div>
+<canvas id="dust"></canvas>
+<div class="toast" id="toast">鳞叶轻轻落下</div>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="kicker">CUPRESSACEAE · JUNIPERUS CHINENSIS</div>
+    <h1>真柏</h1>
+    <div class="sub">把岁月，盘成一树<span>青苍</span></div>
+    <div class="hint"><span class="hint-bar"></span><span>轻触屏幕 · 让鳞叶落下</span></div>
+    <div class="scroll-cue"></div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 一、档案 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Profile · 档案</div>
+      <h2>不是每一棵柏，<br>都能把时间盘成<em>风景</em></h2>
+      <p class="lead">真柏不是独立物种，通常指圆柏（<i>Juniperus chinensis</i>）的矮生栽培类型。它枝干屈曲、小枝密丛，叶细而密，四季翠绿；在中国盆景里，真柏以虬曲老干和团团云片见长，姿态古雅，全年都适合观赏。</p>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><span class="num">4<small>月</small></span><span class="cap">球花开放 · 雄球花黄色</span></div>
+      <div class="stat"><span class="num">2<small>年</small></span><span class="cap">球果成熟周期</span></div>
+      <div class="stat"><span class="num">6–8<small>毫米</small></span><span class="cap">球果直径 · 近圆球形</span></div>
+      <div class="stat"><span class="num">常绿</span><span class="cap">枝密叶细 · 四季翠绿</span></div>
+    </div>
+    <div class="stat-note reveal">数据说明：球花、球果与花期数据为圆柏物种资料；真柏为常绿园艺类型，四季均可观赏。</div>
+
+    <div class="meta-list reveal">
+      <div class="meta-row"><span class="k">学名</span><span class="v">Juniperus chinensis ‘Shimpaku’</span></div>
+      <div class="meta-row"><span class="k">科属</span><span class="v">柏科 Cupressaceae · 圆柏属</span></div>
+      <div class="meta-row"><span class="k">分布</span><span class="v">中国 · 日本 · 朝鲜半岛</span></div>
+      <div class="meta-row"><span class="k">叶</span><span class="v">二型叶 · 鳞叶细短，刺叶偶见</span></div>
+      <div class="meta-row"><span class="k">习性</span><span class="v">喜光，略耐荫 · 耐寒耐瘠</span></div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 二、形态热点 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Anatomy · 形态</div>
+      <h2>四个细节，<em>认出</em>一株真柏</h2>
+      <p class="lead">真柏的辨识度不在“大”，而在“细”与“密”——鳞叶紧贴小枝，小枝上升成丛，远看像一团停住的绿云。点一点图中的数字圆点，看细节。</p>
+    </div>
+
+    <div class="figure reveal" id="figure">
+      <img src="assets/leaf.jpg" alt="真柏鳞叶微距实拍，枝叶细密，颜色由灰绿到暗绿">
+      <button class="dot active" data-i="0" style="left:42%;top:51%" aria-label="鳞叶"><span>1</span></button>
+      <button class="dot" data-i="1" style="left:82%;top:40%" aria-label="新梢"><span>2</span></button>
+      <button class="dot" data-i="2" style="left:22%;top:37%" aria-label="密丛"><span>3</span></button>
+      <button class="dot" data-i="3" style="left:73%;top:77%" aria-label="叶色"><span>4</span></button>
+    </div>
+
+    <div class="note reveal">
+      <div class="nt" id="nt">鳞叶 · 细小紧密，贴枝而生</div>
+      <div class="nd" id="nd">圆柏的叶有二型：刺叶与鳞叶。真柏的鳞叶细短，约 2.5–5 毫米，紧密贴枝排列；壮龄树可兼有刺叶与鳞叶。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 三、四种看法 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Four Looks · 观看</div>
+      <h2>退后一步，再靠近一点，<br>同一株真柏<em>四种看法</em></h2>
+      <p class="lead">远看树姿，近看鳞叶，低头看树皮，等两年看球果。点开对比。</p>
+    </div>
+
+    <div class="tabs reveal" id="tabs">
+      <button class="tab on" data-k="shape">树姿<span>SHAPE</span></button>
+      <button class="tab" data-k="scale">鳞叶<span>SCALE</span></button>
+      <button class="tab" data-k="bark">树皮<span>BARK</span></button>
+      <button class="tab" data-k="cone">球果<span>CONE</span></button>
+    </div>
+
+    <div class="panel reveal" id="panel">
+      <div class="swatch" id="swatch" style="background:linear-gradient(135deg,#DDE7D4,#8AA087 55%,#3C5945)">
+        <span class="sw-t" id="swt">苍绿 · 干形屈曲，枝密成丛</span>
+      </div>
+      <div class="rows">
+        <div class="row"><div class="rl"><span>枝干姿态</span><b id="bar1Txt">常屈曲匍匐</b></div><div class="bar"><i id="bar1"></i></div></div>
+        <div class="row"><div class="rl"><span>四季观赏</span><b id="bar2Txt">翠绿全年在线</b></div><div class="bar"><i id="bar2"></i></div></div>
+      </div>
+      <div class="txt" id="ptxt">真柏是常绿灌木，枝干常屈曲匍匐，小枝上升作密丛状。枝密叶细，干形屈曲，姿态古雅奇特；四季翠绿，全年都适合观赏。</div>
+      <div class="impress-note">进度条为视觉印象，非测量数据。</div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 四、四个词 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Four Words · 说法</div>
+      <h2>盆景里，<br>四个词说尽<em>真柏</em></h2>
+      <p class="lead">滑动看看这些词，点一点有解释。</p>
+    </div>
+    <div class="chips reveal" id="chips">
+      <button class="chip on" data-tip="枝干常屈曲匍匐，小枝上升作密丛状；可作曲干、悬崖、斜干、卧干，姿态古雅奇特。">虬曲<small>TWISTED</small></button>
+      <button class="chip" data-tip="小枝上升，密生成丛；枝密叶细，四季翠绿。做成盆景时，枝叶宜作团簇状，并可适当下垂。">密丛<small>DENSE</small></button>
+      <button class="chip" data-tip="把局部枝干做成枯枝、枯干，称为“舍利干”。它模仿风雨雷击后留下的木骨，让真柏更显古雅奇特。">舍利干<small>DEADWOOD</small></button>
+      <button class="chip" data-tip="喜光，略耐荫，耐寒性强，也耐瘠薄，能生于岩石缝中；对土壤要求不严。">岩缝<small>ROCK</small></button>
+    </div>
+    <div class="chip-tip reveal" id="chipTip"><b>虬曲</b> · 枝干常屈曲匍匐，小枝上升作密丛状；可作曲干、悬崖、斜干、卧干，姿态古雅奇特。</div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 五、对比滑块 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">Zoom In · 拉近</div>
+      <h2>把镜头推近，<br>看“树”怎样变成<em>“鳞叶”</em></h2>
+      <p class="lead">左右拖动中间的圆点，比较树姿与叶部特写。</p>
+    </div>
+
+    <div class="compare reveal" id="compare" tabindex="0" role="slider" aria-label="拖动比较真柏树姿与鳞叶特写" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <img class="base" src="assets/tree.jpg" alt="真柏盆景整株，枝干屈曲、小枝密丛">
+      <div class="top" id="cmpTop">
+        <img src="assets/leaf.jpg" alt="真柏鳞叶微距特写，细密如织">
+      </div>
+      <div class="cd-label left"><b>树姿</b><small>SHAPE</small></div>
+      <div class="cd-label right"><b>鳞叶</b><small>SCALE LEAF</small></div>
+      <div class="divider" id="cmpDivider"><span class="knob">↔</span></div>
+    </div>
+    <div class="compare-cap reveal" id="compareCap">一半是树，一半是叶。左右拖动看看。</div>
+    <div class="compare-hint reveal">按住拖动 · 或点击画面任意位置</div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 六、盆中 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">In the Pot · 盆中</div>
+      <h2>树不高，<br>时间却都<em>盘在枝里</em></h2>
+    </div>
+    <div class="collage reveal">
+      <figure><img src="assets/tree.jpg" alt="真柏盆景整株，枝条横展如云片"></figure>
+      <figure><img src="assets/trunk.jpg" alt="真柏屈曲老干与密丛枝叶"></figure>
+    </div>
+    <p class="quote reveal">它长得慢，也不急着争高；<br>只把每一道弯，慢慢盘成<span>岁月的线条。</span></p>
+    <div class="places reveal">
+      <span><i>·</i> 常绿灌木</span><span><i>·</i> 枝密叶细</span><span><i>·</i> 四季翠绿</span><span><i>·</i> 耐寒耐瘠</span><span><i>·</i> 盆景常用</span>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 七、养护性子 ===== -->
+  <section class="sec">
+    <div class="reveal">
+      <div class="kicker">How to Grow · 性子</div>
+      <h2>它活得不着急，<br>却把<em>本事</em>都长在身上</h2>
+      <p class="lead">光、水、土、寒、剪——五个字，读懂真柏的脾气。点开看。</p>
+    </div>
+
+    <div class="use reveal" id="use">
+      <div class="use-item open">
+        <button class="use-head"><span class="idx">01</span><span class="nm">光<span>LIGHT</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">喜光，也略耐荫。宜放在空气湿润、阳光充足之处；盛夏烈日下适当遮荫，避免灼晒。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">02</span><span class="nm">水<span>WATER</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">保持盆土水分充足，但不可积水；平时可常向枝叶喷水，促进健壮生长，叶色更翠绿。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">03</span><span class="nm">土<span>SOIL</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">对土壤要求不严，中性土、石灰性土均能适应；以肥沃、深厚、含腐殖质丰富的土壤最宜。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">04</span><span class="nm">寒<span>COLD</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">耐寒性强，也耐瘠薄，能生于岩石缝中；冬季盆栽可移入室内越冬。</div></div>
+      </div>
+      <div class="use-item">
+        <button class="use-head"><span class="idx">05</span><span class="nm">剪<span>PRUNE</span></span><span class="pm"></span></button>
+        <div class="use-body"><div class="inner">不耐重剪，可剪去顶尖部促生侧枝；嫩梢不宜用剪刀切除，可用手指掐摘，避免伤口呈锈色。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <!-- ===== 八、文化 ===== -->
+  <section class="culture">
+    <div class="reveal">
+      <div class="kicker">In Culture · 意象</div>
+      <div class="big">一盆<span>岁月</span></div>
+      <p class="desc">在盆景世界里，真柏枝密叶细、干形屈曲，姿态古雅；局部枯干可做成“舍利干”，像把风雨和时间留在木骨上。2019 北京世园会盆景国际竞赛的优秀作品里，也有以真柏为树种的《天趣》。</p>
+    </div>
+  </section>
+
+  <div class="hair"></div>
+
+  <footer>
+    <div class="dot-sep"></div>
+    <div class="fl">
+      资料出处 · <a href="https://www.iplant.cn/z/frps/5640" target="_blank" rel="noopener">中国科学院植物研究所·植物智《中国植物志》圆柏</a> / <a href="https://www.iplant.cn/bk/5C99170E662643AE" target="_blank" rel="noopener">植物智·圆柏百科</a><br>
+      <a href="http://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2615560.html" target="_blank" rel="noopener">湖南省林业局《真柏盆景制作》</a> / <a href="http://lyj.hunan.gov.cn/lyj/tslm_71206/lykp/syjs/201512/t20151227_2615565.html" target="_blank" rel="noopener">《真柏盆景的养护管理和观赏》</a><br>
+      <a href="https://yllhj.beijing.gov.cn/ztxx/bjhx/hsdt/202106/t20210618_2416323.shtml" target="_blank" rel="noopener">北京市园林绿化局《2019北京世园会盆景国际竞赛》</a><br>
+      图片 · 盆景实拍 Soilboy / 鳞叶特写 Island Ornamentals · 仅作科普示意
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== 阅读进度 ===== */
+  var prog = document.querySelector('#progress i');
+  function updateProgress(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? window.scrollY / h : 0;
+    prog.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ===== 飘落鳞叶 canvas ===== */
+  var cv = document.getElementById('dust');
+  var ctx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var leaves = [], bursts = [];
+  function resize(){
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    seed();
+  }
+  function seed(){
+    leaves = [];
+    var n = W < 520 ? 16 : 26;
+    for (var i = 0; i < n; i++){
+      leaves.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 2.2 + Math.random() * 3.2,
+        vy: 0.16 + Math.random() * 0.44,
+        vx: -0.2 + Math.random() * 0.4,
+        a: Math.random() * Math.PI * 2,
+        va: (-0.4 + Math.random() * 0.8) * 0.01,
+        o: 0.15 + Math.random() * 0.25,
+        tone: Math.random() > .42 ? '47,74,54' : '176,122,63'
+      });
+    }
+  }
+  function leaf(x, y, r, a, alpha, tone){
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = 'rgba(' + tone + ',' + alpha + ')';
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.25);
+    ctx.quadraticCurveTo(r * 0.72, -r * 0.12, 0, r * 1.16);
+    ctx.quadraticCurveTo(-r * 0.72, -r * 0.12, 0, -r * 1.25);
+    ctx.fill();
+    ctx.restore();
+  }
+  function loop(){
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < leaves.length; i++){
+      var p = leaves[i];
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.012) * 0.26; p.a += p.va;
+      if (p.y > H + 20){ p.y = -20; p.x = Math.random() * W; }
+      if (p.x < -20) p.x = W + 20;
+      if (p.x > W + 20) p.x = -20;
+      leaf(p.x, p.y, p.r, p.a, p.o, p.tone);
+    }
+    for (var j = bursts.length - 1; j >= 0; j--){
+      var b = bursts[j];
+      b.x += b.vx; b.y += b.vy; b.vy += 0.035; b.a += b.va; b.life -= 0.012;
+      if (b.life <= 0){ bursts.splice(j, 1); continue; }
+      leaf(b.x, b.y, b.r, b.a, Math.max(0, b.life) * 0.82, b.tone);
+    }
+    requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  if (!reduce) loop();
+
+  /* ===== 点击屏幕：鳞叶散开 + 提示 ===== */
+  var toast = document.getElementById('toast');
+  var lines = ['鳞叶轻轻落下，不扎手','风过，满身青苍','真柏不语，四时有信','把时间盘成一道弯','静一点，才看得见枝里的岁月'];
+  var toastTimer;
+  function burst(x, y){
+    if (reduce) return;
+    for (var i = 0; i < 13; i++){
+      bursts.push({
+        x: x, y: y,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: -0.9 - Math.random() * 2.4,
+        r: 2.2 + Math.random() * 3.0,
+        a: Math.random() * 6.28,
+        va: (Math.random() - 0.5) * 0.16,
+        life: 0.75 + Math.random() * 0.45,
+        tone: Math.random() > .5 ? '47,74,54' : '176,122,63'
+      });
+    }
+  }
+  document.addEventListener('click', function(e){
+    if (e.target.closest('button, a, .compare')) return;
+    burst(e.clientX, e.clientY);
+    toast.textContent = lines[Math.floor(Math.random() * lines.length)];
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  });
+
+  /* ===== 滚动渐显 ===== */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.11, rootMargin: '0px 0px -7% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el, i){
+    el.style.transitionDelay = (i % 4) * 55 + 'ms';
+    io.observe(el);
+  });
+
+  /* ===== 形态热点 ===== */
+  var anatomy = [
+    ['鳞叶 · 细小紧密，贴枝而生', '圆柏的叶有二型：刺叶与鳞叶。真柏的鳞叶细短，约 2.5–5 毫米，紧密贴枝排列；壮龄树可兼有刺叶与鳞叶。'],
+    ['新梢 · 颜色更亮，向外铺开', '新梢细短分叉，颜色偏嫩绿；小枝一层层向外伸展，形成盆景里常说的“云片”，也是树势向外走的边界。'],
+    ['密丛 · 小枝上升，层层成团', '小枝上升作密丛状，枝密叶细。远看是一团停住的绿云，近看每一根小枝都有自己的秩序。'],
+    ['叶色 · 四季翠绿，全年可赏', '真柏四季翠绿，全年都适合观赏；老桩盆景顶端童秃，益感古趣盎然。']
+  ];
+  var dots = document.querySelectorAll('.dot');
+  var nt = document.getElementById('nt'), nd = document.getElementById('nd');
+  dots.forEach(function(d){
+    d.addEventListener('click', function(e){
+      e.stopPropagation();
+      dots.forEach(function(x){ x.classList.remove('active'); });
+      d.classList.add('active');
+      var it = anatomy[+d.dataset.i];
+      nt.textContent = it[0]; nd.textContent = it[1];
+      nt.classList.remove('swap'); nd.classList.remove('swap');
+      void nt.offsetWidth;
+      nt.classList.add('swap'); nd.classList.add('swap');
+    });
+  });
+
+  /* ===== 四种看法 tabs ===== */
+  var tabData = {
+    shape: {
+      bg: 'linear-gradient(135deg,#DDE7D4,#8AA087 55%,#3C5945)',
+      swt: '苍绿 · 干形屈曲，枝密成丛',
+      bars: [92, 90],
+      b1: '常屈曲匍匐', b2: '翠绿全年在线',
+      txt: '真柏是常绿灌木，枝干常屈曲匍匐，小枝上升作密丛状。枝密叶细，干形屈曲，姿态古雅奇特；四季翠绿，全年都适合观赏。'
+    },
+    scale: {
+      bg: 'linear-gradient(135deg,#D8E3D2,#6E8B6B 55%,#2F4E38)',
+      swt: '灰绿 → 暗绿 · 短小紧密',
+      bars: [94, 88],
+      b1: '鳞叶紧贴小枝', b2: '细短成片',
+      txt: '圆柏的叶有二型：刺叶生于幼树或部分枝条，鳞叶紧贴小枝；壮龄树可兼有刺叶与鳞叶。真柏的鳞叶细短，约 2.5–5 毫米，紧密排列。'
+    },
+    bark: {
+      bg: 'linear-gradient(135deg,#E6CDB6,#9A6849 58%,#5C3D2D)',
+      swt: '灰褐 → 深灰 · 纵裂成条',
+      bars: [84, 80],
+      b1: '树皮纵裂成条片', b2: '老干虬曲见筋骨',
+      txt: '树皮灰褐至深灰，纵裂，裂成不规则的条片或薄片脱落。老干常呈虬曲状，绿与褐放在一起，是真柏很耐看的一对颜色。'
+    },
+    cone: {
+      bg: 'linear-gradient(135deg,#E2EDF2,#9DB8C8 55%,#5C4C6A)',
+      swt: '蓝绿 → 暗褐 · 近圆球形',
+      bars: [95, 72],
+      b1: '两年才成熟', b2: '熟时被白粉',
+      txt: '雌雄异株，稀同株。雄球花黄色；球果近圆球形，径 6–8 毫米，两年成熟，熟时暗褐色，被白粉或白粉脱落。'
+    }
+  };
+  var tabs = document.querySelectorAll('.tab');
+  var swatch = document.getElementById('swatch');
+  var swt = document.getElementById('swt');
+  var bar1 = document.getElementById('bar1'), bar2 = document.getElementById('bar2');
+  var bar1Txt = document.getElementById('bar1Txt'), bar2Txt = document.getElementById('bar2Txt');
+  var ptxt = document.getElementById('ptxt');
+  function setTab(k){
+    var d = tabData[k];
+    swatch.style.background = d.bg;
+    swt.textContent = d.swt;
+    bar1Txt.textContent = d.b1; bar2Txt.textContent = d.b2;
+    bar1.style.width = '0%'; bar2.style.width = '0%';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        bar1.style.width = d.bars[0] + '%'; bar2.style.width = d.bars[1] + '%';
+      });
+    });
+    ptxt.textContent = d.txt;
+    [swt, ptxt].forEach(function(el){
+      el.classList.remove('swap');
+      void el.offsetWidth;
+      el.classList.add('swap');
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      setTab(t.dataset.k);
+    });
+  });
+  setTab('shape');
+
+  /* ===== 四个词 chips ===== */
+  var chipTipData = {
+    '虬曲': '<b>虬曲</b> · 枝干常屈曲匍匐，小枝上升作密丛状；可作曲干、悬崖、斜干、卧干，姿态古雅奇特。',
+    '密丛': '<b>密丛</b> · 小枝上升，密生成丛；枝密叶细，四季翠绿。做成盆景时，枝叶宜作团簇状，并可适当下垂。',
+    '舍利干': '<b>舍利干</b> · 把局部枝干做成枯枝、枯干，称为“舍利干”。它模仿风雨雷击后留下的木骨，让真柏更显古雅奇特。',
+    '岩缝': '<b>岩缝</b> · 喜光，略耐荫，耐寒性强，也耐瘠薄，能生于岩石缝中；对土壤要求不严。'
+  };
+  var chips = document.querySelectorAll('.chip');
+  var chipTip = document.getElementById('chipTip');
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on');
+      var key = c.childNodes[0].textContent.trim();
+      chipTip.innerHTML = chipTipData[key] || chipTipData['虬曲'];
+      chipTip.classList.remove('swap');
+      void chipTip.offsetWidth;
+      chipTip.classList.add('swap');
+    });
+  });
+
+  /* ===== 对比滑块 ===== */
+  var cmp = document.getElementById('compare');
+  var cmpTop = document.getElementById('cmpTop');
+  var cmpDivider = document.getElementById('cmpDivider');
+  var cmpCap = document.getElementById('compareCap');
+  var cmpPos = 50;
+  var dragging = false;
+  function setCmp(p){
+    cmpPos = Math.min(94, Math.max(6, p));
+    cmpTop.style.clipPath = 'inset(0 0 0 ' + cmpPos + '%)';
+    cmpDivider.style.left = cmpPos + '%';
+    cmp.setAttribute('aria-valuenow', Math.round(cmpPos));
+    if (cmpPos < 34) cmpCap.textContent = '看得见整株树姿：枝干屈曲，小枝上升成丛。';
+    else if (cmpPos > 66) cmpCap.textContent = '镜头推近：鳞叶细密贴枝，灰绿与暗绿交错。';
+    else cmpCap.textContent = '一半是树，一半是叶。继续左右拖动看看。';
+  }
+  function cmpFromEvent(e){
+    var r = cmp.getBoundingClientRect();
+    setCmp((e.clientX - r.left) / r.width * 100);
+  }
+  cmp.addEventListener('pointerdown', function(e){
+    dragging = true;
+    cmp.setPointerCapture && cmp.setPointerCapture(e.pointerId);
+    cmpFromEvent(e);
+  });
+  cmp.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    cmpFromEvent(e);
+  });
+  function endDrag(){ dragging = false; }
+  cmp.addEventListener('pointerup', endDrag);
+  cmp.addEventListener('pointercancel', endDrag);
+  cmp.addEventListener('lostpointercapture', endDrag);
+  cmp.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft'){ setCmp(cmpPos - 4); e.preventDefault(); }
+    if (e.key === 'ArrowRight'){ setCmp(cmpPos + 4); e.preventDefault(); }
+  });
+  setCmp(50);
+
+  /* ===== 手风琴 ===== */
+  var useEl = document.getElementById('use');
+  var items = Array.prototype.slice.call(useEl.querySelectorAll('.use-item'));
+  function setBody(item, open){
+    item.classList.toggle('open', open);
+    var body = item.querySelector('.use-body');
+    body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+  }
+  items.forEach(function(item){
+    var body = item.querySelector('.use-body');
+    if (item.classList.contains('open')) body.style.maxHeight = body.scrollHeight + 'px';
+    item.querySelector('.use-head').addEventListener('click', function(){
+      var willOpen = !item.classList.contains('open');
+      items.forEach(function(other){ setBody(other, false); });
+      if (willOpen) setBody(item, true);
+    });
+  });
+  window.addEventListener('resize', function(){
+    items.forEach(function(item){
+      if (item.classList.contains('open')){
+        var body = item.querySelector('.use-body');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
